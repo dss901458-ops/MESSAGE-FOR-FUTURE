@@ -1,0 +1,450 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>رسائل إلى المستقبل</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&display=swap">
+<style>
+/* Layout: airmail letterbox. A hero with a paper plane flying from now toward the future, envelope cards in the index, one striped airmail-framed letter in the reader. */
+:root{
+  --bg:#EBEFF5; --surface:#FAFBFD; --ink:#101A2E; --ink-soft:#4A566E; --line:#D3DAE6;
+  --air-red:#D9453C; --air-blue:#2457A6; --accent:#2457A6; --accent-ink:#FFFFFF;
+  --header-bg:rgba(250,251,253,.93); --shadow:rgba(16,26,46,.45);
+  --f-display:'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif;
+  --f-read:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+  --f-ui:'Cairo','Segoe UI',Tahoma,sans-serif;
+  --fs:1.3rem;
+  --stripes:repeating-linear-gradient(135deg,var(--air-red) 0 14px,var(--surface) 14px 28px,var(--air-blue) 28px 42px,var(--surface) 42px 56px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A101C; --surface:#111A2C; --ink:#E9EDF5; --ink-soft:#A4AFC5; --line:#243048;
+    --air-red:#EE6A60; --air-blue:#6EA0EE; --accent:#7FAAF2; --accent-ink:#0A101C;
+    --header-bg:rgba(17,26,44,.93); --shadow:rgba(0,0,0,.8); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A101C; --surface:#111A2C; --ink:#E9EDF5; --ink-soft:#A4AFC5; --line:#243048;
+  --air-red:#EE6A60; --air-blue:#6EA0EE; --accent:#7FAAF2; --accent-ink:#0A101C;
+  --header-bg:rgba(17,26,44,.93); --shadow:rgba(0,0,0,.8); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background-color:var(--bg); color:var(--ink); direction:rtl;
+  font:400 16px/1.6 var(--f-ui); -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1.3px);
+  background-size:24px 24px;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--header-bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:72rem;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--header-bg);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-block:.5rem}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:700 1.35rem/1.4 var(--f-display);min-width:0}
+.brand svg{flex:none;color:var(--air-blue)}
+.tools{display:flex;align-items:center;gap:.5rem}
+.sizer{display:flex;gap:.35rem}
+.ibtn{width:2.4rem;height:2.4rem;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;cursor:pointer;font:700 .95rem var(--f-ui);padding:0}
+.ibtn:disabled{opacity:.4;cursor:default}
+.progress{position:absolute;inset-inline:0;bottom:-1px;height:3px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent);transform-origin:100% 50%;transform:scaleX(0)}
+
+/* hero */
+.hero{background:var(--surface);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;gap:1.25rem 2rem;align-items:center;padding-block:clamp(2rem,6vw,4.25rem) clamp(1.25rem,3vw,2.5rem)}
+@media (min-width:960px){.hero-grid{grid-template-columns:1.1fr 1fr}}
+.eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font:600 .95rem/1 var(--f-ui);color:var(--ink-soft)}
+.eyebrow::before{content:"";width:2.4rem;height:3px;background:var(--air-red)}
+h1{margin:0 0 1rem;font:700 clamp(2.9rem,9.5vw,6.2rem)/1.38 var(--f-display);text-wrap:balance;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+.lead{margin:0 0 1.4rem;max-width:34rem;font:400 1.25rem/1.95 var(--f-read);color:var(--ink-soft)}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{font:600 1rem/1.2 var(--f-ui);padding:.8rem 1.35rem;border-radius:4px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.btn{transition:transform .15s}
+.facts{margin:1.25rem 0 0;font:400 .95rem var(--f-ui);color:var(--ink-soft)}
+.flight svg{display:block;width:100%;height:auto;overflow:visible}
+.flight .wave{stroke:var(--air-red);opacity:.5;fill:none;stroke-width:2.5;stroke-linecap:round}
+.flight .ring{stroke:var(--air-red);fill:none}
+.flight .pm{fill:var(--air-red);opacity:.8}
+.flight .trail{stroke:var(--ink-soft);opacity:.75;fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 10}
+.flight .t-ui{font:600 15px var(--f-ui);fill:var(--ink-soft)}
+.flight .t-disp{font-family:var(--f-display);fill:var(--ink)}
+.flight .dest{stroke:var(--ink-soft);fill:none;stroke-width:2;stroke-dasharray:3 6}
+.flight .plane{fill:var(--surface);stroke:var(--ink);stroke-width:1.7;stroke-linejoin:round}
+.flight .fold{stroke:var(--air-blue);stroke-width:1.7;fill:none}
+.stripe-band{height:12px;background:repeating-linear-gradient(-45deg,var(--air-red) 0 18px,var(--surface) 18px 30px,var(--air-blue) 30px 48px,var(--surface) 48px 60px)}
+
+/* index */
+.index{padding-block:clamp(2rem,5vw,3.5rem) 1rem}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap}
+h2.sec{margin:0;font:700 clamp(2.1rem,5vw,3rem)/1.4 var(--f-display)}
+.count{margin:0;font:400 .95rem var(--f-ui);color:var(--ink-soft)}
+.orn{display:flex;justify-content:center;color:var(--air-red);margin:1.1rem 0}
+.orn svg{width:7.5rem;height:.8rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin:1rem 0 1.6rem}
+.search{flex:1 1 18rem;min-width:0;display:flex;align-items:center;gap:.6rem;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1rem .9rem;color:var(--ink-soft)}
+.search input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:400 1rem var(--f-ui);padding:.65rem 0;outline:none}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pill{font:600 .9rem var(--f-ui);padding:.5rem .95rem;border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);border-radius:999px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr));gap:1.1rem}
+.note{grid-column:1/-1;margin:2rem 0;text-align:center;font:400 1.15rem/1.8 var(--f-read);color:var(--ink-soft)}
+.card{position:relative;display:flex;flex-direction:column;gap:.7rem;min-width:0;padding:1.05rem 1.2rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 16px 28px -18px var(--shadow)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem}
+.who{display:flex;flex-direction:column;gap:.1rem;min-width:0}
+.who .lbl{font:600 .78rem var(--f-ui);color:var(--ink-soft)}
+.who .name{font:700 1rem/1.5 var(--f-ui);overflow-wrap:anywhere}
+.stamp{position:relative;flex:none;width:3.3rem;height:3.9rem;display:grid;place-items:center;font:700 1.45rem var(--f-display);color:var(--air-blue);background:color-mix(in srgb,var(--air-blue) 9%,var(--surface));outline:2px dotted color-mix(in srgb,var(--air-blue) 55%,transparent);outline-offset:-5px}
+.stamp::after{content:"٢٠٢٦";position:absolute;right:-1.5rem;bottom:-.9rem;width:3.1rem;height:3.1rem;display:grid;place-items:center;border:1.5px solid var(--air-red);border-radius:50%;font:600 .62rem var(--f-ui);color:var(--air-red);opacity:.6;transform:rotate(-14deg)}
+.c-title{margin:.15rem 0 0;font:700 1.45rem/1.5 var(--f-read);text-wrap:balance}
+.c-exc{margin:0;font:400 1.05rem/1.85 var(--f-read);color:var(--ink-soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.c-foot{margin-top:auto;padding-top:.5rem;display:flex;justify-content:space-between;gap:.5rem;font:400 .85rem var(--f-ui);color:var(--ink-soft)}
+.state{display:none;color:var(--air-blue);font-weight:600}
+.card.is-read .state{display:inline}
+.card.is-read{background:color-mix(in srgb,var(--surface) 65%,var(--bg))}
+.card.is-read .c-title{color:var(--ink-soft)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .state{color:var(--accent)}}
+:root[data-theme="dark"] .state{color:var(--accent)}
+
+/* reader */
+#reader{padding-block:clamp(1.1rem,4vw,2.25rem) clamp(2rem,6vw,4rem)}
+.reader-wrap{max-width:50rem}
+.crumb{display:inline-flex;font:600 .95rem var(--f-ui);text-decoration:none;color:var(--ink-soft);padding:.4rem 0}
+.crumb:hover{color:var(--accent)}
+.letter{position:relative;margin-top:.75rem;background:var(--surface);border:9px solid transparent;border-image:var(--stripes) 9;box-shadow:0 28px 50px -34px var(--shadow);padding:clamp(3.2rem,8vw,4.4rem) clamp(1.1rem,6vw,4rem) clamp(1.8rem,5vw,3rem)}
+.letter::before{content:"٢٠٢٦";position:absolute;left:1rem;top:.9rem;width:4.3rem;height:4.3rem;display:grid;place-items:center;border:2px solid var(--air-red);border-radius:50%;box-shadow:inset 0 0 0 4px var(--surface),inset 0 0 0 5.5px color-mix(in srgb,var(--air-red) 70%,transparent);font:700 1.2rem var(--f-display);color:var(--air-red);opacity:.62;transform:rotate(-12deg)}
+.meta{margin:0 0 .8rem;font:600 .9rem var(--f-ui);color:var(--ink-soft)}
+.r-title{margin:0 0 .6rem;font:700 clamp(2.1rem,6.5vw,3.4rem)/1.5 var(--f-display);text-wrap:balance}
+.from{margin:0;font:600 1rem var(--f-ui);color:var(--ink-soft)}
+.body{max-width:36em;font-family:var(--f-read);font-size:var(--fs);line-height:2.05}
+.body p{margin:0 0 1.1em;text-wrap:pretty}
+.sign{display:flex;align-items:center;gap:.8rem;margin:2rem 0 0;font:700 1.7rem/1.5 var(--f-display);overflow-wrap:anywhere}
+.sign::before{content:"";flex:none;width:3rem;height:3px;background:var(--air-red)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+@media (max-width:520px){.pager{grid-template-columns:1fr}}
+.pg{display:flex;flex-direction:column;gap:.25rem;min-width:0;padding:1rem 1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:3px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.pg:hover{border-color:var(--accent);transform:translateY(-2px)}
+.pg small{font:600 .85rem var(--f-ui);color:var(--ink-soft)}
+.pg strong{font:700 1.2rem/1.5 var(--f-read)}
+.pg.ghost{background:transparent;border-style:dashed}
+
+.foot{padding-block:1.5rem 3rem;text-align:center;font:400 .9rem var(--f-ui);color:var(--ink-soft)}
+.foot p{margin:0}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="رسائل إلى المستقبل، الصفحة الرئيسية">
+      <svg width="28" height="21" viewBox="0 0 28 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="18" rx="1.5"/><path d="M2 3l12 9.5L26 3"/></svg>
+      <span>رسائل إلى المستقبل</span>
+    </a>
+    <div class="tools">
+      <div class="sizer" id="sizer" hidden>
+        <button class="ibtn" id="fs-minus" type="button" aria-label="تصغير الخط">أ−</button>
+        <button class="ibtn" id="fs-plus" type="button" aria-label="تكبير الخط">أ+</button>
+      </div>
+      <button class="ibtn" id="theme" type="button" aria-label="تبديل الوضع الليلي">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2a7 7 0 0 1 0 14z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">مجموعة رسائل · ٢٠٢٦</p>
+        <h1>رسائل إلى المستقبل</h1>
+        <p class="lead">رسائل كتبها شباب اليوم عام ٢٠٢٦ إلى من سيقرؤها بعد سنوات. افتح رسالة وابدأ القراءة.</p>
+        <div class="cta">
+          <button class="btn primary" id="random" type="button">افتح رسالة عشوائية</button>
+          <button class="btn" id="browse" type="button">تصفّح الرسائل</button>
+        </div>
+        <p class="facts" id="facts">&nbsp;</p>
+      </div>
+      <div class="flight" aria-hidden="true">
+        <svg viewBox="0 0 900 270" focusable="false">
+          <path class="wave" d="M470 38 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          <path class="wave" d="M470 60 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          <path class="wave" d="M470 82 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          <path class="wave" d="M470 104 q15 -12 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/>
+          <g transform="rotate(-10 780 78)">
+            <circle class="ring" cx="780" cy="78" r="54" stroke-width="3"/>
+            <circle class="ring" cx="780" cy="78" r="45" stroke-width="1.2"/>
+            <text class="t-disp pm" x="780" y="92" text-anchor="middle" font-size="36" font-weight="700">٢٠٢٦</text>
+            <text class="t-ui pm" x="780" y="60" text-anchor="middle" font-size="11" style="fill:var(--air-red)">بريد المستقبل</text>
+            <text class="t-ui pm" x="780" y="112" text-anchor="middle" font-size="12" style="fill:var(--air-red)">نوفمبر</text>
+          </g>
+          <path class="trail" d="M 720 185 C 590 65, 470 275, 330 155 S 130 45, 70 135"/>
+          <circle cx="720" cy="185" r="7" style="fill:var(--air-red)"/>
+          <text class="t-ui" x="720" y="218" text-anchor="middle">الآن</text>
+          <circle class="dest" cx="70" cy="135" r="26"/>
+          <text class="t-disp" x="70" y="147" text-anchor="middle" font-size="34">؟</text>
+          <text class="t-ui" x="70" y="187" text-anchor="middle">بعد سنوات</text>
+          <g>
+            <polygon class="plane" points="-17,0 13,-12 5,0 13,12"/>
+            <path class="fold" d="M-17 0 L5 0"/>
+            <animateMotion dur="16s" repeatCount="indefinite" rotate="auto-reverse" path="M 720 185 C 590 65, 470 275, 330 155 S 130 45, 70 135"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="stripe-band" aria-hidden="true"></div>
+  </section>
+
+  <section class="index" id="letters">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="sec">الرسائل</h2>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 120 12" fill="currentColor"><path d="M0 6h46M74 6h46" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M60 0l6 6-6 6-6-6z"/></svg></div>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><path d="M12.5 12.5L16 16"/></svg>
+          <input id="q" type="search" placeholder="ابحث بالاسم أو بكلمة من الرسالة" autocomplete="off" aria-label="ابحث في الرسائل">
+        </label>
+        <div class="pills" role="group" aria-label="الترتيب والتصفية">
+          <button class="pill" type="button" data-sort="book" aria-pressed="true">ترتيب الكتاب</button>
+          <button class="pill" type="button" data-sort="short" aria-pressed="false">الأقصر أولًا</button>
+          <button class="pill" type="button" id="unread" aria-pressed="false">لم أقرأها بعد</button>
+        </div>
+      </div>
+      <div class="grid" id="grid"><p class="note">جارٍ فتح الصندوق…</p></div>
+    </div>
+  </section>
+</main>
+
+<article id="reader" hidden>
+  <div class="wrap reader-wrap">
+    <a class="crumb" href="#">كل الرسائل ←</a>
+    <div class="letter" id="letter">
+      <p class="meta" id="meta"></p>
+      <h2 class="r-title" id="r-title" dir="auto"></h2>
+      <p class="from" id="r-from"></p>
+      <div class="orn" aria-hidden="true"><svg viewBox="0 0 120 12" fill="currentColor"><path d="M0 6h46M74 6h46" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M60 0l6 6-6 6-6-6z"/></svg></div>
+      <div class="body" id="r-body"></div>
+      <p class="sign" id="r-sign" dir="auto"></p>
+    </div>
+    <nav class="pager" id="pager" aria-label="الرسائل المجاورة"></nav>
+  </div>
+</article>
+
+<footer class="foot"><div class="wrap">
+  <div class="orn" aria-hidden="true"><svg viewBox="0 0 120 12" fill="currentColor"><path d="M0 6h46M74 6h46" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M60 0l6 6-6 6-6-6z"/></svg></div>
+  <p>رسائل إلى المستقبل · نوفمبر ٢٠٢٦</p>
+</div></footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var D=document, root=D.documentElement;
+  root.lang='ar'; root.dir='rtl';
+  function $(s){return D.querySelector(s)}
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var store={
+    get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+    set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  function toAr(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+  function group(n){return toAr(String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','))
+    .replace(/,/g,'٬')}
+  function norm(s){return s.replace(/[ً-ٰٟـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').toLowerCase()}
+  function isLatin(t){var l=(t.match(/[A-Za-z]/g)||[]).length,a=(t.match(/[؀-ۿ]/g)||[]).length;return l>a}
+  function minutesLabel(n){return n===1?'دقيقة واحدة':n===2?'دقيقتان':n<=10?toAr(n)+' دقائق':toAr(n)+' دقيقة'}
+  function el(tag,cls,text){var n=D.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n}
+
+  var svg=$('.flight svg');
+  if(reduce&&svg&&svg.pauseAnimations)svg.pauseAnimations();
+
+  /* theme */
+  var themeBtn=$('#theme');
+  function curDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
+  var savedTheme=store.get('rtf-theme',null);
+  if(savedTheme==='dark'||savedTheme==='light')root.setAttribute('data-theme',savedTheme);
+  themeBtn.addEventListener('click',function(){
+    var t=curDark()?'light':'dark';
+    root.setAttribute('data-theme',t);store.set('rtf-theme',t);
+  });
+
+  /* font size */
+  var sizes=[1.1,1.3,1.5,1.75], fsIdx=store.get('rtf-fs',1);
+  if(typeof fsIdx!=='number'||fsIdx<0||fsIdx>=sizes.length)fsIdx=1;
+  var fsMinus=$('#fs-minus'), fsPlus=$('#fs-plus');
+  function applyFs(){
+    root.style.setProperty('--fs',sizes[fsIdx]+'rem');
+    fsMinus.disabled=fsIdx===0;fsPlus.disabled=fsIdx===sizes.length-1;
+  }
+  fsMinus.addEventListener('click',function(){if(fsIdx>0){fsIdx--;store.set('rtf-fs',fsIdx);applyFs()}});
+  fsPlus.addEventListener('click',function(){if(fsIdx<sizes.length-1){fsIdx++;store.set('rtf-fs',fsIdx);applyFs()}});
+  applyFs();
+
+  /* data */
+  var essays=[], byN={}, read=new Set(store.get('rtf-read',[]));
+  var state={q:'',sort:'book',unread:false};
+  var home=$('#home'), reader=$('#reader'), grid=$('#grid'), sizer=$('#sizer'), bar=$('#bar');
+  var savedY=0, currentN=0, readTimer=0;
+
+  function markRead(n){
+    if(read.has(n))return;
+    read.add(n);store.set('rtf-read',Array.from(read));
+  }
+  function excerpt(e){
+    var t=''; for(var i=0;i<e.paras.length;i++){var p=e.paras[i];if(p.length>30&&p.charAt(0)!=='('){t=p;break}}
+    if(!t)t=e.paras[0]||'';
+    t=t.replace(/\s+/g,' ');
+    if(t.length>150){t=t.slice(0,150);var k=t.lastIndexOf(' ');if(k>60)t=t.slice(0,k);t+='…'}
+    return t;
+  }
+  function card(e){
+    var a=el('a','card'+(read.has(e.n)?' is-read':''));
+    a.href='#letter-'+e.n;
+    var top=el('div','card-top'), who=el('div','who');
+    who.appendChild(el('span','lbl','من'));
+    var nm=el('span','name',e.author);nm.dir='auto';who.appendChild(nm);
+    top.appendChild(who);top.appendChild(el('span','stamp',toAr(e.n)));
+    a.appendChild(top);
+    var h=el('h3','c-title',e.title);h.dir='auto';a.appendChild(h);
+    var p=el('p','c-exc',excerpt(e));p.dir='auto';a.appendChild(p);
+    var f=el('div','c-foot');
+    f.appendChild(el('span','',minutesLabel(e.min)+' للقراءة'));
+    f.appendChild(el('span','state','قُرئت'));
+    a.appendChild(f);
+    return a;
+  }
+  function render(){
+    var words=norm(state.q.trim()).split(/\s+/).filter(Boolean);
+    var list=essays.filter(function(e){
+      return words.every(function(w){return e.idx.indexOf(w)>-1})&&(!state.unread||!read.has(e.n));
+    });
+    if(state.sort==='short')list=list.slice().sort(function(a,b){return a.words-b.words});
+    grid.textContent='';
+    if(!list.length){
+      grid.appendChild(el('p','note',state.unread&&!words.length?'قرأت كل الرسائل. شكرًا لك.':'لا توجد رسالة تطابق بحثك. جرّب كلمة أخرى.'));
+    }else{
+      var fr=D.createDocumentFragment();
+      list.forEach(function(e){fr.appendChild(card(e))});
+      grid.appendChild(fr);
+    }
+    $('#count').textContent=(words.length||state.unread)
+      ?toAr(list.length)+' من '+toAr(essays.length)+' رسالة'
+      :toAr(essays.length)+' رسالة';
+  }
+
+  /* reader */
+  function pg(target,label,after){
+    if(!target)return el('div','pg ghost');
+    var a=el('a','pg');a.href='#letter-'+target.n;
+    a.appendChild(el('small','',after?label+' · '+toAr(target.n)+' ←':'→ '+label+' · '+toAr(target.n)));
+    var s=el('strong','',target.title);s.dir='auto';a.appendChild(s);
+    return a;
+  }
+  function showReader(e){
+    if(!home.hidden)savedY=window.scrollY;
+    home.hidden=true;reader.hidden=false;sizer.hidden=false;
+    currentN=e.n;
+    var letter=$('#letter');
+    letter.dir=e.ltr?'ltr':'rtl';letter.lang=e.ltr?'en':'ar';
+    $('#meta').textContent='الرسالة '+toAr(e.n)+' من '+toAr(essays.length)+' · '+minutesLabel(e.min)+' للقراءة';
+    $('#r-title').textContent=e.title;
+    $('#r-from').textContent='من: '+e.author;
+    var body=$('#r-body');body.textContent='';
+    e.paras.forEach(function(t){var p=el('p','',t);p.dir='auto';body.appendChild(p)});
+    $('#r-sign').textContent=e.author;
+    var pager=$('#pager');pager.textContent='';
+    pager.appendChild(pg(essays[e.n-2],'السابقة',false));
+    pager.appendChild(pg(essays[e.n],'التالية',true));
+    window.scrollTo(0,0);
+    updateProgress();
+    clearTimeout(readTimer);
+    readTimer=setTimeout(function(){
+      if(currentN===e.n&&!reader.hidden&&D.documentElement.scrollHeight-innerHeight<60)markRead(e.n);
+    },4000);
+  }
+  function showIndex(){
+    var was=!reader.hidden;
+    reader.hidden=true;home.hidden=false;sizer.hidden=true;
+    currentN=0;clearTimeout(readTimer);bar.style.transform='scaleX(0)';
+    if(was){render();window.scrollTo(0,savedY)}
+  }
+  var ticking=false;
+  function updateProgress(){
+    ticking=false;
+    if(reader.hidden)return;
+    var max=D.documentElement.scrollHeight-innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):1;
+    bar.style.transform='scaleX('+p+')';
+    if(p>=0.85&&currentN)markRead(currentN);
+  }
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(updateProgress)}},{passive:true});
+  addEventListener('resize',updateProgress);
+
+  function route(){
+    var m=/^#letter-(\d+)$/.exec(location.hash);
+    var e=m&&byN[+m[1]];
+    if(e)showReader(e);else showIndex();
+  }
+  addEventListener('hashchange',route);
+  addEventListener('keydown',function(ev){
+    if(reader.hidden||(ev.target&&ev.target.tagName==='INPUT'))return;
+    if(ev.key==='ArrowLeft'&&byN[currentN+1])location.hash='letter-'+(currentN+1);
+    else if(ev.key==='ArrowRight'&&byN[currentN-1])location.hash='letter-'+(currentN-1);
+    else if(ev.key==='Escape')location.hash='';
+  });
+
+  /* controls */
+  $('#q').addEventListener('input',function(ev){state.q=ev.target.value;render()});
+  Array.prototype.forEach.call(D.querySelectorAll('[data-sort]'),function(b){
+    b.addEventListener('click',function(){
+      state.sort=b.getAttribute('data-sort');
+      Array.prototype.forEach.call(D.querySelectorAll('[data-sort]'),function(x){
+        x.setAttribute('aria-pressed',String(x===b));
+      });
+      render();
+    });
+  });
+  $('#unread').addEventListener('click',function(ev){
+    state.unread=!state.unread;ev.currentTarget.setAttribute('aria-pressed',String(state.unread));render();
+  });
+  $('#random').addEventListener('click',function(){
+    if(!essays.length)return;
+    var pool=essays.filter(function(e){return !read.has(e.n)});
+    var list=pool.length?pool:essays;
+    location.hash='letter-'+list[Math.floor(Math.random()*list.length)].n;
+  });
+  $('#browse').addEventListener('click',function(){
+    $('#letters').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+
+  fetch('essays.json').then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(data){
+    essays=data.map(function(e){
+      e.min=Math.max(1,Math.ceil(e.words/170));
+      e.ltr=isLatin(e.paras.join(' '));
+      e.idx=norm(e.title+' '+e.author+' '+e.paras.join(' '));
+      byN[e.n]=e;return e;
+    });
+    var words=essays.reduce(function(s,e){return s+e.words},0);
+    var mins=essays.reduce(function(s,e){return s+e.min},0);
+    var h=Math.round(mins/60);
+    var dur=h<=0?minutesLabel(mins):h===1?'نحو ساعة':h===2?'نحو ساعتين':'نحو '+toAr(h)+' ساعات';
+    $('#facts').textContent=toAr(essays.length)+' رسالة · '+group(words)+' كلمة · '+dur+' من القراءة';
+    render();route();
+  }).catch(function(){
+    grid.textContent='';
+    grid.appendChild(el('p','note','تعذّر فتح الرسائل. أعد تحميل الصفحة.'));
+  });
+})();
+</script>
+
+</body></html>
